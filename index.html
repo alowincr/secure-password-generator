@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Generador de Contraseñas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Generador de Contraseñas</h1>
+
+    <div class="form-group">
+      <label for="length">Longitud de la contraseña:</label>
+      <div class="length-container">
+        <input type="number" id="length" min="8" max="50" value="8" />
+        <div class="length-display" id="lengthDisplay">8</div>
+      </div>
+    </div>
+
+    <div class="checkboxes">
+      <label class="checkbox-item">
+        <input type="checkbox" id="uppercase" checked />
+        Mayúsculas (A-Z)
+      </label>
+      <label class="checkbox-item">
+        <input type="checkbox" id="lowercase" checked />
+        Minúsculas (a-z)
+      </label>
+      <label class="checkbox-item">
+        <input type="checkbox" id="numbers" checked />
+        Números (0-9)
+      </label>
+      <label class="checkbox-item">
+        <input type="checkbox" id="symbols" checked />
+        Símbolos (!@#$...)
+      </label>
+    </div>
+
+    <button class="generate-btn" onclick="generarPassword()">Generar Contraseña</button>
+
+    <div class="resultado">
+      <div class="password-container">
+        <input type="text" id="resultado" readonly placeholder="Tu contraseña..." />
+        <button class="copy-btn" onclick="copiarPassword()">Copiar</button>
+      </div>
+
+      <div class="strength-indicator">
+        <div class="strength-bar" id="strengthBar"></div>
+        <span class="strength-text" id="strengthText">Seguridad: </span>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
